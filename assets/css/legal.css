@@ -1,0 +1,62 @@
+/* Legal placeholder pages. Loaded after base.css + v1.css, so the navy/paper
+   tokens and the header/footer components come from v1.css. */
+
+.legal-main {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+.legal-wrap {
+  max-width: 760px;
+}
+.legal-main h1 {
+  margin-top: 0.2rem;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.legal-notice {
+  margin-top: 1.4rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg-alt);
+  border-left: 3px solid var(--gold);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.legal-main section {
+  margin-top: 2.4rem;
+}
+.legal-main h2 {
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.legal-list {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.legal-list li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.legal-list strong {
+  color: var(--terra, #96773a);
+  font-weight: 600;
+}
+.legal-back {
+  margin-top: 2.8rem;
+  font-size: 0.95rem;
+}
+.legal-back a {
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+}

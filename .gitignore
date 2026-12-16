@@ -1,0 +1,12 @@
+# Private source material – never publish
+Profile_Dr_Belal_Naser.pdf
+Naser_consluting_logo.jpeg
+
+# Build / editor noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Local working files
+/tools/_scratch/
