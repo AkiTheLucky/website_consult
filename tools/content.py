@@ -96,7 +96,7 @@ DE = {
         ("25+", "Jahre Erfahrung in der Pharmakovigilanz"),
         ("QPPV", "Qualified Person for Pharmacovigilance"),
         ("StB", "Stufenplanbeauftragter"),
-        ("BAH", "Langjährige Mitgliedschaft: Beirat Pharmakovigilanz & Ausschuss für Arzneimittelsicherheit (bis 2022)"),
+        ("Arzt", "Approbation als Arzt"),
     ],
     "services_eyebrow": "Leistungen",
     "services_h": "Was ich für Sie übernehme",
@@ -141,9 +141,8 @@ DE = {
         "Sicherheitsberichten und der Kommunikation mit den Behörden."
     ),
     "about_p2": (
-        "Er war langjährig Mitglied des BAH-Beirats Pharmakovigilanz (2005–2022) und "
-        "des BAH-Ausschusses für Arzneimittelsicherheit (2008–2022) und hielt zahlreiche "
-        "Fachvorträge auf nationalen und internationalen Fachkonferenzen zur Pharmakovigilanz."
+        "Heute bringt er diese Erfahrung unabhängig in Beratungsprojekte für "
+        "Pharmaunternehmen ein."
     ),
     "about_facts": [
         "Studium der Humanmedizin, Universität Heidelberg",
@@ -153,7 +152,9 @@ DE = {
         "Informationsbeauftragter",
         "Zahlreiche Publikationen in Fachzeitschriften und Gutachtertätigkeit für internationale Journale",
         "Klinische Studien – von der Prüfplanerstellung bis zur Publikation der Ergebnisse",
+        "Referent auf nationalen und internationalen Fachkonferenzen",
         "Mitglied im Wiesbadener Arbeitskreis Pharmakovigilanz (seit 2014)",
+        "Langjährige Mitgliedschaft im BAH-Beirat Pharmakovigilanz und im BAH-Ausschuss für Arzneimittelsicherheit (bis 2022)",
     ],
     "publications_eyebrow": "Publikationen",
     "publications_h": "Ausgewählte Publikationen",
@@ -216,7 +217,7 @@ EN = {
         ("25+", "years of experience in pharmacovigilance"),
         ("QPPV", "Qualified Person for Pharmacovigilance"),
         ("StB", "Stufenplanbeauftragter (German Drug Safety Officer)"),
-        ("BAH", "Long-standing member: Pharmacovigilance Advisory Board & Drug Safety Committee (until 2022)"),
+        ("Physician", "Licensed to practise medicine in Germany"),
     ],
     "services_eyebrow": "Services",
     "services_h": "What I take on for you",
@@ -260,9 +261,8 @@ EN = {
         "communication with the authorities."
     ),
     "about_p2": (
-        "He was a long-standing member of the BAH Pharmacovigilance Advisory Board "
-        "(2005–2022) and the BAH Committee for Drug Safety (2008–2022) and gave "
-        "numerous presentations at national and international pharmacovigilance conferences."
+        "Today he brings this experience independently to consulting projects for "
+        "pharmaceutical companies."
     ),
     "about_facts": [
         "Medical degree, University of Heidelberg",
@@ -272,7 +272,9 @@ EN = {
         "Informationsbeauftragter (information officer)",
         "Numerous publications in peer-reviewed journals and reviewer for international journals",
         "Clinical studies – from protocol design to publication of results",
+        "Speaker at national and international pharmacovigilance conferences",
         "Member of the Wiesbaden Working Group on Pharmacovigilance (since 2014)",
+        "Long-standing member of the BAH Pharmacovigilance Advisory Board and the BAH Committee for Drug Safety (until 2022)",
     ],
     "publications_eyebrow": "Publications",
     "publications_h": "Selected publications",
