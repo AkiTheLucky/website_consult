@@ -26,7 +26,9 @@ under `/website_consult/`, on a real domain at the root, or opened locally.
 
 ## What is in each variant
 
-The content is identical; only layout, typography and colour change.
+The copy is shared and shown identically; only layout, typography and colour
+change. V2 (Modern-minimal) additionally includes the selected-publications
+section (currently V2 only).
 
 | | V1 Klassisch-seriös | V2 Modern-minimal | V3 Persönlich/warm |
 | --- | --- | --- | --- |
@@ -35,6 +37,7 @@ The content is identical; only layout, typography and colour change.
 | Services | Numbered 2-column list | 01–08 hairline grid | Rounded cards |
 | Hero image | Wide lab photo band below the text | Full-bleed lab photo behind the text | Handshake photo, arched frame |
 | Second photo | Handshake in the contact section | Handshake in the approach section | Lab photo in the about section |
+| Extras | – | Selected publications | – |
 
 ## Editing the site
 
@@ -95,8 +98,8 @@ building the site.
 - [ ] Remove the draft badge, `noindex` meta, `robots.txt` disallow and the
       "Entwurf" notices on legal pages; update `BASE_URL` in
       `tools/content.py` (used for canonical/OG/hreflang URLs) and rebuild.
-- [ ] Replace the placeholder positioning claim "über 30 Jahre Erfahrung" etc.
-      only if it still fits the final wording; verify the BAH committee names.
+- [ ] Verify the positioning claim "über 25 Jahre Erfahrung", the BAH committee
+      names/years and the selected publication citations against the final CV.
 - [ ] Optional: real portrait / office photos, testimonials or reference
       projects (only with permission), original vector logo.
 

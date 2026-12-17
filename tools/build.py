@@ -293,6 +293,11 @@ def body_v2(c: dict, path: str) -> str:
         for i, (t, d) in enumerate(c["steps"], 1)
     )
     facts = "".join(f"<li>{esc(x)}</li>" for x in c["about_facts"])
+    pubs = "".join(
+        f'<article class="pub"><span class="pub-year">{esc(p["year"])}</span>'
+        f'<div><h3>{esc(p["title"])}</h3><p>{esc(p["meta"])}</p></div></article>'
+        for p in c["publications"]
+    )
     return f"""<main id="main">
   <section class="hero" id="top">
     <div class="hero-media" aria-hidden="true">
@@ -346,6 +351,15 @@ def body_v2(c: dict, path: str) -> str:
         <p>{esc(c["about_p2"])}</p>
         <ul class="facts">{facts}</ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="{ids["publications"]}" aria-labelledby="{ids["publications"]}-h">
+    <div class="wrap">
+      <p class="eyebrow">{esc(c["publications_eyebrow"])}</p>
+      <h2 id="{ids["publications"]}-h">{esc(c["publications_h"])}</h2>
+      <p class="section-intro">{esc(c["publications_intro"])}</p>
+      <div class="pub-list">{pubs}</div>
     </div>
   </section>
 
