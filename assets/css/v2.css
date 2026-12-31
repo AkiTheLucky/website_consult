@@ -465,48 +465,51 @@ body {
 }
 
 /* contact */
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: end;
+.contact {
+  text-align: center;
 }
-.contact-grid .actions {
+.contact h2 {
+  max-width: none;
+}
+.contact .section-intro {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.contact .actions {
+  justify-content: center;
+  gap: 0.9rem;
   margin-top: 2rem;
 }
-.contact-grid .btn-primary {
+.contact .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.contact-list {
-  display: grid;
-  gap: 1.15rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
+.contact .btn-primary {
+  background: var(--teal-dark);
 }
-.contact-list dt {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.contact .btn-primary:hover {
+  background: #08675f;
 }
-.contact-list dd {
-  margin-top: 0.2rem;
-  font-size: 1.02rem;
-  font-weight: 500;
+.btn-linkedin {
+  color: var(--navy);
+  box-shadow: inset 0 0 0 1px #b8c5cb;
 }
-.contact-list a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  overflow-wrap: anywhere;
+.btn-linkedin:hover {
+  color: var(--teal-dark);
+  box-shadow: inset 0 0 0 1px currentColor;
 }
-.contact-list a:hover {
-  border-color: var(--teal);
-}
-@media (max-width: 840px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 700px) {
+  .contact .actions {
+    flex-direction: column;
+  }
+  .contact .btn {
+    width: 21rem;
+    padding-inline: 0.65rem;
+    font-size: clamp(0.8125rem, 4vw, 0.95rem);
   }
 }
 

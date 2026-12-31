@@ -112,21 +112,6 @@ def footer(c: dict, path: str) -> str:
 </footer>"""
 
 
-def contact_dl(c: dict, include_email: bool = True) -> str:
-    labels = c["contact_labels"]
-    items = []
-    if include_email:
-        items.append(
-            f'<div><dt>{esc(labels["email"])}</dt>'
-            f'<dd><a href="mailto:{C.EMAIL}">{esc(C.EMAIL)}</a></dd></div>'
-        )
-    items.append(
-        f'<div><dt>{esc(labels["linkedin"])}</dt>'
-        f'<dd><a href="{C.LINKEDIN_URL}" target="_blank" rel="noopener noreferrer">{esc(C.LINKEDIN_DISPLAY)}</a></dd></div>'
-    )
-    return '<dl class="contact-list">' + "".join(items) + "</dl>"
-
-
 def head(c: dict, path: str, css_files: list, title: str, desc: str, alt_paths: tuple) -> str:
     r = root_prefix(path)
     def public_url(page: str) -> str:
@@ -268,16 +253,20 @@ def body(c: dict, path: str) -> str:
   </section>
 
   <section class="section contact" id="{ids["contact"]}" aria-labelledby="{ids["contact"]}-h">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow">{esc(c["contact_eyebrow"])}</p>
-        <h2 id="{ids["contact"]}-h">{esc(c["contact_h"])}</h2>
-        <p class="section-intro">{esc(c["contact_text"])}</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:{C.EMAIL}">{esc(C.EMAIL)}</a>
-        </div>
+    <div class="wrap">
+      <p class="eyebrow">{esc(c["contact_eyebrow"])}</p>
+      <h2 id="{ids["contact"]}-h">{esc(c["contact_h"])}</h2>
+      <p class="section-intro">{esc(c["contact_text"])}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:{C.EMAIL}">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          {esc(C.EMAIL)}
+        </a>
+        <a class="btn btn-linkedin" href="{C.LINKEDIN_URL}" target="_blank" rel="noopener noreferrer">
+          {esc(C.LINKEDIN_DISPLAY)}
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
       </div>
-      {contact_dl(c, include_email=False)}
     </div>
   </section>
 </main>"""
