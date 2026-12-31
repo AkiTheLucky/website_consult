@@ -1,23 +1,9 @@
 /* Shared foundation: fonts, reset, accessibility helpers, draft badge.
-   Variant-specific tokens and components live in v1.css / v2.css / v3.css. */
+   Page styles live in v2.css (and legal.css for the legal pages). */
 
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Newsreader";
-  src: url("../fonts/newsreader-var.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-var.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

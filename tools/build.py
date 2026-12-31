@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Static site generator for the Dr. Naser Consulting mock.
+"""Static site generator for the Dr. Naser Consulting website (V2).
 
 No third-party dependencies. Reads tools/content.py and writes plain HTML into
-the repository root so the output can be deployed as-is (GitHub Pages, or
-copied to any web space over FTP).
+the repository root so the output can be deployed as-is (Plesk Git pull,
+GitHub Pages, or any web space).
 
     python3 tools/build.py
 """
@@ -16,16 +16,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content as C  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VARIANTS = ["v1", "v2", "v3"]
-LANG_DIR = {"de": "", "en": "en"}
 
 
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def page_path(variant: str, lang: str) -> str:
-    return f"{variant}/index.html" if lang == "de" else f"{variant}/en/index.html"
+def page_path(lang: str) -> str:
+    return "index.html" if lang == "de" else "en/index.html"
 
 
 def legal_paths(lang: str) -> dict:
@@ -35,7 +33,7 @@ def legal_paths(lang: str) -> dict:
     }
 
 
-def chooser_path(lang: str) -> str:
+def home_path(lang: str) -> str:
     return "index.html" if lang == "de" else "en/index.html"
 
 
@@ -183,99 +181,11 @@ def document(c: dict, path: str, css_files: list, title: str, desc: str, alt_pat
 
 
 # --------------------------------------------------------------------------- #
-# variant 1 – Klassisch-seriös
+# page body (V2 Modern-minimal)
 # --------------------------------------------------------------------------- #
 
 
-def body_v1(c: dict, path: str) -> str:
-    r = root_prefix(path)
-    ids = c["ids"]
-    creds = "".join(
-        f'<div class="cred"><strong>{esc(a)}</strong><span>{esc(b)}</span></div>'
-        for a, b in c["creds"]
-    )
-    svc = "".join(
-        f'<li><span class="svc-num">{i:02d}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>'
-        for i, (t, d) in enumerate(c["services"], 1)
-    )
-    steps = "".join(
-        f'<li class="step"><span class="step-num">{i:02d}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>'
-        for i, (t, d) in enumerate(c["steps"], 1)
-    )
-    facts = "".join(f"<li>{esc(x)}</li>" for x in c["about_facts"])
-    return f"""<main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-inner">
-      <p class="eyebrow">{esc(c["eyebrow"])}</p>
-      <h1>{esc(c["h1"])}</h1>
-      <p class="lead">{esc(c["lead"])}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:{C.EMAIL}">{esc(c["cta_primary"])}</a>
-        <a class="link-arrow" href="#{ids["services"]}">{esc(c["cta_secondary"])}</a>
-      </div>
-    </div>
-    <div class="wrap hero-band">
-      {photo(r, "lab", "(min-width: 1120px) 1120px, 92vw", c["img_alt_lab"], eager=True)}
-    </div>
-  </section>
-
-  <section class="creds" aria-label="{esc(c["creds_aria"])}">
-    <div class="wrap creds-grid">{creds}</div>
-  </section>
-
-  <section class="section" id="{ids["services"]}" aria-labelledby="{ids["services"]}-h">
-    <div class="wrap">
-      <p class="eyebrow">{esc(c["services_eyebrow"])}</p>
-      <h2 id="{ids["services"]}-h">{esc(c["services_h"])}</h2>
-      <p class="section-intro">{esc(c["services_intro"])}</p>
-      <ol class="svc-list">{svc}</ol>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="{ids["approach"]}" aria-labelledby="{ids["approach"]}-h">
-    <div class="wrap">
-      <p class="eyebrow">{esc(c["approach_eyebrow"])}</p>
-      <h2 id="{ids["approach"]}-h">{esc(c["approach_h"])}</h2>
-      <ol class="steps">{steps}</ol>
-    </div>
-  </section>
-
-  <section class="section" id="{ids["about"]}" aria-labelledby="{ids["about"]}-h">
-    <div class="wrap about-grid">
-      <div class="about-head">
-        <p class="eyebrow">{esc(c["about_eyebrow"])}</p>
-        <h2 id="{ids["about"]}-h">{esc(c["about_h"])}</h2>
-      </div>
-      <div class="about-body">
-        <p>{esc(c["about_p1"])}</p>
-        <p>{esc(c["about_p2"])}</p>
-        <ul class="facts">{facts}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-contact" id="{ids["contact"]}" aria-labelledby="{ids["contact"]}-h">
-    <div class="wrap contact-grid">
-      <div class="contact-copy">
-        <p class="eyebrow">{esc(c["contact_eyebrow"])}</p>
-        <h2 id="{ids["contact"]}-h">{esc(c["contact_h"])}</h2>
-        <p class="section-intro">{esc(c["contact_text"])}</p>
-        {contact_dl(c)}
-      </div>
-      <figure class="contact-figure">
-        {photo(r, "handshake", "(min-width: 860px) 46vw, 92vw", c["img_alt_handshake"])}
-      </figure>
-    </div>
-  </section>
-</main>"""
-
-
-# --------------------------------------------------------------------------- #
-# variant 2 – Modern-minimal
-# --------------------------------------------------------------------------- #
-
-
-def body_v2(c: dict, path: str) -> str:
+def body(c: dict, path: str) -> str:
     r = root_prefix(path)
     ids = c["ids"]
     stats = "".join(
@@ -380,127 +290,27 @@ def body_v2(c: dict, path: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# variant 3 – Persönlich/warm
+# pages
 # --------------------------------------------------------------------------- #
 
 
-def body_v3(c: dict, path: str) -> str:
-    r = root_prefix(path)
-    ids = c["ids"]
-    creds = "".join(
-        f'<div class="cred"><strong>{esc(a)}</strong><span>{esc(b)}</span></div>'
-        for a, b in c["creds"]
-    )
-    svc = "".join(
-        f'<article class="svc"><span class="svc-num">{i:02d}</span>'
-        f"<h3>{esc(t)}</h3><p>{esc(d)}</p></article>"
-        for i, (t, d) in enumerate(c["services"], 1)
-    )
-    steps = "".join(
-        f'<li class="step"><span class="step-num">{i:02d}</span>'
-        f"<h3>{esc(t)}</h3><p>{esc(d)}</p></li>"
-        for i, (t, d) in enumerate(c["steps"], 1)
-    )
-    facts = "".join(f"<li>{esc(x)}</li>" for x in c["about_facts"])
-    return f"""<main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">{esc(c["eyebrow"])}</p>
-        <h1>{esc(c["h1"])}</h1>
-        <p class="lead">{esc(c["lead"])}</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:{C.EMAIL}">{esc(c["cta_primary"])}</a>
-          <a class="link-arrow" href="#{ids["services"]}">{esc(c["cta_secondary"])}</a>
-        </div>
-      </div>
-      <figure class="hero-figure">
-        {photo(r, "handshake", "(min-width: 860px) 46vw, 92vw", c["img_alt_handshake"], eager=True)}
-      </figure>
-    </div>
-  </section>
-
-  <section class="creds" aria-label="{esc(c["creds_aria"])}">
-    <div class="wrap creds-grid">{creds}</div>
-  </section>
-
-  <section class="section" id="{ids["services"]}" aria-labelledby="{ids["services"]}-h">
-    <div class="wrap">
-      <p class="eyebrow">{esc(c["services_eyebrow"])}</p>
-      <h2 id="{ids["services"]}-h">{esc(c["services_h"])}</h2>
-      <p class="section-intro">{esc(c["services_intro"])}</p>
-      <div class="svc-grid">{svc}</div>
-    </div>
-  </section>
-
-  <section class="statement">
-    <div class="wrap">
-      <p>{esc(c["statement"])}</p>
-    </div>
-  </section>
-
-  <section class="section section-tint" id="{ids["approach"]}" aria-labelledby="{ids["approach"]}-h">
-    <div class="wrap">
-      <p class="eyebrow">{esc(c["approach_eyebrow"])}</p>
-      <h2 id="{ids["approach"]}-h">{esc(c["approach_h"])}</h2>
-      <ol class="steps">{steps}</ol>
-    </div>
-  </section>
-
-  <section class="section" id="{ids["about"]}" aria-labelledby="{ids["about"]}-h">
-    <div class="wrap about-grid">
-      <figure class="about-figure">
-        {photo(r, "lab", "(min-width: 860px) 44vw, 92vw", c["img_alt_lab"])}
-      </figure>
-      <div class="about-body">
-        <p class="eyebrow">{esc(c["about_eyebrow"])}</p>
-        <h2 id="{ids["about"]}-h">{esc(c["about_h"])}</h2>
-        <p>{esc(c["about_p1"])}</p>
-        <p>{esc(c["about_p2"])}</p>
-        <ul class="facts">{facts}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="{ids["contact"]}" aria-labelledby="{ids["contact"]}-h">
-    <div class="wrap">
-      <div class="contact-card">
-        <div class="contact-copy">
-          <p class="eyebrow">{esc(c["contact_eyebrow"])}</p>
-          <h2 id="{ids["contact"]}-h">{esc(c["contact_h"])}</h2>
-          <p class="section-intro">{esc(c["contact_text"])}</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:{C.EMAIL}">{esc(c["cta_primary"])}</a>
-          </div>
-        </div>
-        {contact_dl(c)}
-      </div>
-    </div>
-  </section>
-</main>"""
-
-
-BODIES = {"v1": body_v1, "v2": body_v2, "v3": body_v3}
-
-
-def build_variant_pages() -> None:
-    for v in VARIANTS:
-        for lang in ("de", "en"):
-            c = C.CONTENT[lang]
-            path = page_path(v, lang)
-            other = page_path(v, other_lang(lang))
-            body = (
-                header(c, path, href(path, other))
-                + "\n"
-                + BODIES[v](c, path)
-                + "\n\n"
-                + footer(c, path)
-            )
-            alt = (page_path(v, "de"), page_path(v, "en"))
-            html_doc = document(
-                c, path, ["base.css", f"{v}.css"], c["title"], c["desc"], alt, body
-            )
-            write(path, html_doc)
+def build_pages() -> None:
+    for lang in ("de", "en"):
+        c = C.CONTENT[lang]
+        path = page_path(lang)
+        other = page_path(other_lang(lang))
+        body_html = (
+            header(c, path, href(path, other))
+            + "\n"
+            + body(c, path)
+            + "\n\n"
+            + footer(c, path)
+        )
+        alt = (page_path("de"), page_path("en"))
+        html_doc = document(
+            c, path, ["base.css", "v2.css"], c["title"], c["desc"], alt, body_html
+        )
+        write(path, html_doc)
 
 
 # --------------------------------------------------------------------------- #
@@ -550,7 +360,7 @@ LEGAL = {
                 ],
             ),
         ],
-        "back": "← Zurück zur Übersicht",
+        "back": "← Zurück zur Startseite",
     },
     ("de", "datenschutz"): {
         "path": "datenschutz.html",
@@ -564,7 +374,7 @@ LEGAL = {
                 "Aktueller Stand dieser Vorschau",
                 [
                     "Diese Vorschau setzt keine Cookies, kein Tracking und keine Analyse-Werkzeuge ein.",
-                    "Sie wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Dabei werden technisch notwendige Daten wie IP-Adressen an GitHub übertragen. Für die endgültige Website ist ein Hosting in der EU vorgesehen.",
+                    "Sie wird auf einem externen Webspace bereitgestellt. Dabei werden technisch notwendige Daten wie IP-Adressen an den Hoster übertragen. Für die endgültige Website ist ein Hosting in der EU vorgesehen.",
                     "Eine Kontaktaufnahme ist derzeit nur per E-Mail möglich; die übermittelten Angaben werden zur Bearbeitung der Anfrage verwendet.",
                 ],
             ),
@@ -581,7 +391,7 @@ LEGAL = {
                 ],
             ),
         ],
-        "back": "← Zurück zur Übersicht",
+        "back": "← Zurück zur Startseite",
     },
     ("en", "impressum"): {
         "path": "en/imprint.html",
@@ -625,7 +435,7 @@ LEGAL = {
                 ],
             ),
         ],
-        "back": "← Back to overview",
+        "back": "← Back to home",
     },
     ("en", "datenschutz"): {
         "path": "en/privacy.html",
@@ -639,7 +449,7 @@ LEGAL = {
                 "Current status of this preview",
                 [
                     "This preview uses no cookies, no tracking and no analytics tools.",
-                    "It is served via GitHub Pages (GitHub Inc., USA). Technically necessary data such as IP addresses is transmitted to GitHub in the process. The final website is intended to be hosted in the EU.",
+                    "It is served from external web hosting. Technically necessary data such as IP addresses is transmitted to the host in the process. The final website is intended to be hosted in the EU.",
                     "Contact is currently only possible by email; the details you send are used to handle your enquiry.",
                 ],
             ),
@@ -656,7 +466,7 @@ LEGAL = {
                 ],
             ),
         ],
-        "back": "← Back to overview",
+        "back": "← Back to home",
     },
 }
 
@@ -684,7 +494,7 @@ def build_legal_pages() -> None:
     </nav>"""
         body = f"""<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{href(path, chooser_path(lang))}" aria-label="{esc(C.BRAND)}">
+    <a class="brand" href="{href(path, home_path(lang))}" aria-label="{esc(C.BRAND)}">
       <img class="brand-mark" src="{r}assets/img/logo/logo-mark-128.png" width="128" height="96" alt="">
       <span class="brand-name">{esc(C.BRAND)}</span>
     </a>
@@ -698,7 +508,7 @@ def build_legal_pages() -> None:
     <h1>{esc(data["heading"])}</h1>
     <p class="legal-notice">{esc(data["notice"])}</p>
 {blocks}
-    <p class="legal-back"><a href="{href(path, chooser_path(lang))}">{esc(data["back"])}</a></p>
+    <p class="legal-back"><a href="{href(path, home_path(lang))}">{esc(data["back"])}</a></p>
   </div>
 </main>
 
@@ -707,7 +517,7 @@ def build_legal_pages() -> None:
         doc = document(
             c,
             path,
-            ["base.css", "v1.css", "legal.css"],
+            ["base.css", "v2.css", "legal.css"],
             data["title"],
             data["notice"],
             alt,
@@ -724,143 +534,6 @@ LP_OTHER = {
 }
 
 # --------------------------------------------------------------------------- #
-# variant chooser (root index + /en/)
-# --------------------------------------------------------------------------- #
-
-CHOOSER = {
-    "de": {
-        "title": "Dr. Naser Consulting – Entwurf: drei Varianten",
-        "desc": "Entwurf der Website von Dr. Naser Consulting: drei Gestaltungsvarianten im Vergleich.",
-        "eyebrow": "Entwurf · Vorschau",
-        "h1": "Drei Varianten zur Auswahl",
-        "intro": "Alle drei Varianten zeigen denselben Inhalt auf Deutsch und Englisch – nur Gestaltung, "
-        "Typografie und Farbe unterscheiden sich. Am besten direkt am Handy ansehen und sagen, "
-        "welche sich am stimmigsten anfühlt.",
-        "lang": "Sprache wechseln – English version",
-        "lang_label": "EN",
-        "open_de": "Deutsch öffnen",
-        "open_en": "English version",
-        "note": "Logo und Fotos sind Entwurfsbestandteile; Kontaktdaten und Rechtstexte sind Platzhalter. "
-        "Die Seiten sind nicht für Suchmaschinen freigegeben.",
-        "variants": [
-            {
-                "num": "01",
-                "name": "Klassisch-seriös",
-                "text": "Navy, Serif-Typografie und Papierton. Ruhig und zurückhaltend – am nächsten an den etablierten Seiten der Branche.",
-                "swatch": ["#0d2b45", "#96773a", "#f8f6f1"],
-            },
-            {
-                "num": "02",
-                "name": "Modern-minimal",
-                "text": "Schwarz-weiß mit Teal, große Typografie und ein dunkler Hero. Am nächsten an der zeitgemäßesten Referenz (VigiPRO).",
-                "swatch": ["#0e1319", "#0e9388", "#ffffff"],
-            },
-            {
-                "num": "03",
-                "name": "Persönlich/warm",
-                "text": "Creme, Tiefgrün und Terrakotta, runde Karten und ein Bogenfoto. Wärmer und persönlicher, ohne an Seriosität zu verlieren.",
-                "swatch": ["#1f3d33", "#b4552d", "#fbf5ec"],
-            },
-        ],
-        "foot": "Dr. Naser Consulting · Entwurf",
-    },
-    "en": {
-        "title": "Dr. Naser Consulting – Draft: three variants",
-        "desc": "Draft website for Dr. Naser Consulting: three design variants to compare.",
-        "eyebrow": "Draft · Preview",
-        "h1": "Three variants to choose from",
-        "intro": "All three variants show the same content in German and English – only layout, typography "
-        "and colour differ. Best viewed on a phone: tell us which one feels most right.",
-        "lang": "Switch to the German version",
-        "lang_label": "DE",
-        "open_de": "Deutsch öffnen",
-        "open_en": "English version",
-        "note": "The logo and photos are part of the drafts; contact details and legal texts are placeholders. "
-        "These pages are not released for search engines.",
-        "variants": [
-            {
-                "num": "01",
-                "name": "Classic & serious",
-                "text": "Navy, serif typography and paper tones. Calm and understated – closest to the established sites in the industry.",
-                "swatch": ["#0d2b45", "#96773a", "#f8f6f1"],
-            },
-            {
-                "num": "02",
-                "name": "Modern minimal",
-                "text": "Black and white with teal, large type and a dark hero. Closest to the most contemporary reference (VigiPRO).",
-                "swatch": ["#0e1319", "#0e9388", "#ffffff"],
-            },
-            {
-                "num": "03",
-                "name": "Personal & warm",
-                "text": "Cream, deep green and terracotta, rounded cards and an arched photo. Warmer and more personal without losing gravitas.",
-                "swatch": ["#1f3d33", "#b4552d", "#fbf5ec"],
-            },
-        ],
-        "foot": "Dr. Naser Consulting · Draft",
-    },
-}
-
-
-def build_choosers() -> None:
-    for lang in ("de", "en"):
-        ch = CHOOSER[lang]
-        path = chooser_path(lang)
-        r = root_prefix(path)
-        other = chooser_path(other_lang(lang))
-        lp = legal_paths(lang)
-        cards = ""
-        for i, v in enumerate(ch["variants"], 1):
-            vkey = f"v{i}"
-            sw = "".join(f'<i style="background:{s}"></i>' for s in v["swatch"])
-            de_link = f"{vkey}/index.html"
-            en_link = f"{vkey}/en/index.html"
-            cards += f"""
-      <article class="ch-card">
-        <div class="ch-strip" aria-hidden="true">{sw}</div>
-        <div class="ch-body">
-          <span class="ch-num">{v["num"]}</span>
-          <h2 class="ch-title"><a href="{href(path, de_link)}">{esc(v["name"])}</a></h2>
-          <p>{esc(v["text"])}</p>
-          <div class="ch-links">
-            <a href="{href(path, de_link)}">{esc(ch["open_de"])}</a>
-            <a href="{href(path, en_link)}" lang="en" hreflang="en">{esc(ch["open_en"])}</a>
-          </div>
-        </div>
-      </article>"""
-        body = f"""<header class="ch-header">
-  <div class="ch-wrap">
-    <a class="ch-brand" href="{href(path, path)}">
-      <img src="{r}assets/img/logo/logo-mark-128.png" width="128" height="96" alt="">
-      <span>{esc(C.BRAND)}</span>
-    </a>
-    <a class="ch-lang" href="{href(path, other)}" hreflang="{other_lang(lang)}" lang="{other_lang(lang)}" aria-label="{esc(ch["lang"])}">{esc(ch["lang_label"])}</a>
-  </div>
-</header>
-<main id="main" class="ch-main">
-  <div class="ch-wrap">
-    <p class="ch-eyebrow">{esc(ch["eyebrow"])}</p>
-    <h1>{esc(ch["h1"])}</h1>
-    <p class="ch-intro">{esc(ch["intro"])}</p>
-    <div class="ch-grid">{cards}
-    </div>
-    <p class="ch-note">{esc(ch["note"])}</p>
-  </div>
-</main>
-<footer class="ch-footer">
-  <div class="ch-wrap">
-    <span>{esc(ch["foot"])}</span> · <a href="{href(path, lp["impressum"])}">{esc(C.CONTENT[lang]["impressum"])}</a> · <a href="{href(path, lp["datenschutz"])}">{esc(C.CONTENT[lang]["datenschutz"])}</a>
-  </div>
-</footer>"""
-        c = C.CONTENT[lang]
-        alt = (chooser_path("de"), chooser_path("en"))
-        doc = document(
-            c, path, ["base.css", "chooser.css"], ch["title"], ch["desc"], alt, body
-        )
-        write(path, doc)
-
-
-# --------------------------------------------------------------------------- #
 # misc files
 # --------------------------------------------------------------------------- #
 
@@ -871,9 +544,8 @@ def build_misc() -> None:
 
 
 def main() -> None:
-    build_variant_pages()
+    build_pages()
     build_legal_pages()
-    build_choosers()
     build_misc()
     count = len(list(ROOT.rglob("*.html")))
     print(f"built {count} html files")

@@ -5,7 +5,7 @@
 The "NC / Dr. Naser Consulting" logo is the client's own artwork, supplied as
 `Naser_consluting_logo.jpeg` (not committed to this repository — kept locally
 with the originals). The transparent PNG variants in `assets/img/logo/` and
-the favicons were generated from it with `tools/make-logo.py`.
+the favicons were generated from it.
 
 > Note: the supplied JPEG is the only source so far (~530 px logo width).
 > If the original vector file (SVG / AI / EPS / PDF) turns up, it is worth
@@ -33,8 +33,6 @@ obtained from the Fontsource npm packages (originally Google Fonts / SIL Open
 Font License 1.1):
 
 - **Inter** (variable) — © The Inter Project Authors, SIL OFL 1.1
-- **Newsreader** (variable) — © The Newsreader Project Authors, SIL OFL 1.1
-- **Fraunces** (variable) — © The Fraunces Project Authors, SIL OFL 1.1
 - **Poppins** SemiBold 600 — © The Poppins Project Authors, SIL OFL 1.1
 
 ## Icons
