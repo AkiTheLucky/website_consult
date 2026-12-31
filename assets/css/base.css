@@ -1,4 +1,4 @@
-/* Shared foundation: fonts, reset, accessibility helpers, draft badge.
+/* Shared foundation: fonts, reset, accessibility helpers.
    Page styles live in v2.css (and legal.css for the legal pages). */
 
 @font-face {
@@ -107,31 +107,6 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-/* Small, fixed badge so every page reads as a draft at a glance. */
-.draft-badge {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 90;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: #0d2b45;
-  color: #f4f1ea;
-  font: 600 10.5px/1 "Inter", system-ui, sans-serif;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  opacity: 0.92;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  pointer-events: none;
-  user-select: none;
-}
-
-@media print {
-  .draft-badge {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

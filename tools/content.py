@@ -1,22 +1,26 @@
-"""Single source of truth for site copy and contact placeholders.
+"""Single source of truth for site copy and contact details.
 
 Everything a person might want to change before or after go-live lives here
-(or in build.py for the legal placeholders). Run `python3 tools/build.py`
+(or in build.py for the legal pages). Run `python3 tools/build.py`
 afterwards to regenerate the HTML.
 """
 
-BASE_URL = "https://akithelucky.github.io/website_consult"
+BASE_URL = "https://www.dr-naser-consulting.de"
 
 BRAND = "Dr. Naser Consulting"
 NAME = "Dr. Belal Naser"
 YEAR = "2026"
 
-# --- placeholder contact data -------------------------------------------------
+# --- contact data -------------------------------------------------------------
 EMAIL = "Belal@Dr-Naser-Consulting.de"
-PHONE_DISPLAY = "+49 (0)231 000 00 00"
-PHONE_HREF = "tel:+4923100000000"
+IMPRINT_ADDRESS = (
+    "Dr Naser Consulting",
+    "c/o Akteno#3572",
+    "Am Hauptbahnhof 12",
+    "60329 Frankfurt am Main",
+)
 LINKEDIN_URL = "https://www.linkedin.com/in/belal-naser-80b3916b"
-LINKEDIN_DISPLAY = "linkedin.com/in/belal-naser-80b3916b"
+LINKEDIN_DISPLAY = "linkedin.com/in/belal-naser"
 
 # --- selected publications (from the CV, newest first) -----------------------
 # Used by the V2 (Modern-minimal) variant. Citations stay in their original
@@ -96,7 +100,7 @@ DE = {
         ("25+", "Jahre Erfahrung in der Pharmakovigilanz"),
         ("QPPV", "Qualified Person for Pharmacovigilance"),
         ("StB", "Stufenplanbeauftragter"),
-        ("Arzt", "Approbation als Arzt"),
+        ("B2B", "Beratung für Pharmaunternehmen"),
     ],
     "services_eyebrow": "Leistungen",
     "services_h": "Was ich für Sie übernehme",
@@ -166,11 +170,9 @@ DE = {
     "contact_eyebrow": "Kontakt",
     "contact_h": "Sprechen wir über Ihr Vorhaben.",
     "contact_text": "Sprechen Sie mit mir über Ihr Pharmakovigilanz-Vorhaben – unverbindlich und vertraulich.",
-    "contact_labels": {"email": "E-Mail", "phone": "Telefon", "location": "Standort", "linkedin": "LinkedIn"},
-    "location": "Dortmund, Deutschland",
+    "contact_labels": {"email": "E-Mail", "linkedin": "LinkedIn"},
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
-    "draft": "Entwurf · Vorschau",
     "img_alt_lab": "Labor mit Glaskolben und Messkolben auf einer weißen Arbeitsfläche",
     "img_alt_handshake": "Zwei Personen geben sich im Büro die Hand",
     "more_services_aria": "Leistungen im Detail",
@@ -217,7 +219,7 @@ EN = {
         ("25+", "years of experience in pharmacovigilance"),
         ("QPPV", "Qualified Person for Pharmacovigilance"),
         ("StB", "Stufenplanbeauftragter (German Drug Safety Officer)"),
-        ("Physician", "Licensed to practise medicine in Germany"),
+        ("B2B", "Consulting for pharmaceutical companies"),
     ],
     "services_eyebrow": "Services",
     "services_h": "What I take on for you",
@@ -286,11 +288,9 @@ EN = {
     "contact_eyebrow": "Contact",
     "contact_h": "Let’s talk about your project.",
     "contact_text": "Talk to me about your pharmacovigilance project – without obligation and in confidence.",
-    "contact_labels": {"email": "Email", "phone": "Phone", "location": "Location", "linkedin": "LinkedIn"},
-    "location": "Dortmund, Germany",
+    "contact_labels": {"email": "Email", "linkedin": "LinkedIn"},
     "impressum": "Imprint",
     "datenschutz": "Privacy",
-    "draft": "Draft · Preview",
     "img_alt_lab": "Laboratory glassware and volumetric flasks on a white workbench",
     "img_alt_handshake": "Two people shaking hands in an office",
     "more_services_aria": "Services in detail",

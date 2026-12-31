@@ -121,13 +121,6 @@ def contact_dl(c: dict, include_email: bool = True) -> str:
             f'<dd><a href="mailto:{C.EMAIL}">{esc(C.EMAIL)}</a></dd></div>'
         )
     items.append(
-        f'<div><dt>{esc(labels["phone"])}</dt>'
-        f'<dd><a href="{C.PHONE_HREF}">{esc(C.PHONE_DISPLAY)}</a></dd></div>'
-    )
-    items.append(
-        f'<div><dt>{esc(labels["location"])}</dt><dd>{esc(c["location"])}</dd></div>'
-    )
-    items.append(
         f'<div><dt>{esc(labels["linkedin"])}</dt>'
         f'<dd><a href="{C.LINKEDIN_URL}" target="_blank" rel="noopener noreferrer">{esc(C.LINKEDIN_DISPLAY)}</a></dd></div>'
     )
@@ -136,16 +129,18 @@ def contact_dl(c: dict, include_email: bool = True) -> str:
 
 def head(c: dict, path: str, css_files: list, title: str, desc: str, alt_paths: tuple) -> str:
     r = root_prefix(path)
-    abs_url = f"{C.BASE_URL}/{path}"
-    alt_de = f"{C.BASE_URL}/{alt_paths[0]}"
-    alt_en = f"{C.BASE_URL}/{alt_paths[1]}"
+    def public_url(page: str) -> str:
+        return f"{C.BASE_URL}/{page.removesuffix('index.html')}"
+
+    abs_url = public_url(path)
+    alt_de, alt_en = map(public_url, alt_paths)
     css = "\n".join(f'<link rel="stylesheet" href="{r}assets/css/{f}">' for f in css_files)
     return f"""<!doctype html>
 <html lang="{c["lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{abs_url}">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#0d2b45">
@@ -175,7 +170,6 @@ def document(c: dict, path: str, css_files: list, title: str, desc: str, alt_pat
         + f'\n<body class="{css_files[-1].replace(".css", "")}">\n'
         + f'<a class="skip-link" href="#main">{esc(c["skip"])}</a>\n'
         + body
-        + f'\n<div class="draft-badge" role="note">{esc(c["draft"])}</div>\n'
         + "</body>\n</html>\n"
     )
 
@@ -314,80 +308,75 @@ def build_pages() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# legal placeholders
+# legal pages
 # --------------------------------------------------------------------------- #
+
+IMPRINT_ADDRESS = "<br>".join(map(esc, C.IMPRINT_ADDRESS))
+EMAIL_LINK = f'<a href="mailto:{esc(C.EMAIL)}">{esc(C.EMAIL)}</a>'
+HOST = "hostworld.de (Max Bullmann, Widukindstr. 6, 37619 Bodenwerder)"
 
 LEGAL = {
     ("de", "impressum"): {
         "path": "impressum.html",
-        "eyebrow": "Entwurf",
+        "eyebrow": "Rechtliches",
         "heading": "Impressum",
-        "title": "Impressum (Entwurf) | Dr. Naser Consulting",
-        "notice": "Diese Website ist ein Entwurf und noch nicht veröffentlicht. "
-        "Die folgenden Angaben sind Platzhalter und müssen vor dem Livegang ergänzt und geprüft werden.",
+        "title": "Impressum | Dr. Naser Consulting",
+        "notice": "Dr. med. Belal Naser berät als selbstständiger Freiberufler ausschließlich Unternehmen zu Fragen der Pharmakovigilanz. Das Angebot umfasst keine Patientenbehandlung.",
         "blocks": [
             (
                 "Angaben gemäß § 5 DDG",
                 [
                     "Dr. med. Belal Naser",
-                    "Dr. Naser Consulting",
-                    "PLZ und Ort: Dortmund",
-                    "Vollständige Anschrift (Straße, Hausnummer, Postleitzahl): <strong>TODO</strong> – wird vor Veröffentlichung ergänzt.",
-                    f"E-Mail: {C.EMAIL}",
-                    f"Telefon: {C.PHONE_DISPLAY} (Platzhalter)",
-                ],
-            ),
-            (
-                "Berufsbezeichnung und berufsrechtliche Regelungen",
-                [
-                    "Berufsbezeichnung: Arzt (verliehen in der Bundesrepublik Deutschland) – zu bestätigen",
-                    "Zuständige Kammer: <strong>TODO</strong>",
-                    "Berufsrechtliche Regelungen: <strong>TODO</strong> (z. B. Berufsordnung der zuständigen Landesärztekammer)",
+                    IMPRINT_ADDRESS,
+                    f"E-Mail: {EMAIL_LINK}",
                 ],
             ),
             (
                 "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
-                ["Dr. Belal Naser, Dortmund"],
-            ),
-            (
-                "Umsatzsteuer-Identifikationsnummer",
-                ["<strong>TODO</strong> – falls vorhanden"],
-            ),
-            (
-                "Verbraucherstreitbeilegung",
-                [
-                    "<strong>TODO</strong> – Angabe zur Teilnahme an Streitbeilegungsverfahren ergänzen, falls einschlägig."
-                ],
+                ["Dr. med. Belal Naser, Anschrift wie oben"],
             ),
         ],
         "back": "← Zurück zur Startseite",
     },
     ("de", "datenschutz"): {
         "path": "datenschutz.html",
-        "eyebrow": "Entwurf",
+        "eyebrow": "Rechtliches",
         "heading": "Datenschutzerklärung",
-        "title": "Datenschutzerklärung (Entwurf) | Dr. Naser Consulting",
-        "notice": "Diese Seite ist ein Entwurf. Die Datenschutzerklärung ist noch nicht "
-        "vollständig und muss vor dem Livegang erstellt und geprüft werden.",
+        "title": "Datenschutzerklärung | Dr. Naser Consulting",
+        "notice": "Hier erfahren Sie, welche personenbezogenen Daten beim Besuch dieser Website und bei einer Anfrage per E-Mail verarbeitet werden.",
         "blocks": [
             (
-                "Aktueller Stand dieser Vorschau",
+                "Verantwortlicher",
+                ["Dr. med. Belal Naser", IMPRINT_ADDRESS, f"E-Mail: {EMAIL_LINK}"],
+            ),
+            (
+                "Hosting und Serverprotokolle",
                 [
-                    "Diese Vorschau setzt keine Cookies, kein Tracking und keine Analyse-Werkzeuge ein.",
-                    "Sie wird auf einem externen Webspace bereitgestellt. Dabei werden technisch notwendige Daten wie IP-Adressen an den Hoster übertragen. Für die endgültige Website ist ein Hosting in der EU vorgesehen.",
-                    "Eine Kontaktaufnahme ist derzeit nur per E-Mail möglich; die übermittelten Angaben werden zur Bearbeitung der Anfrage verwendet.",
+                    f"{HOST} stellt diese Website und das E-Mail-Postfach bereit. Beim Seitenaufruf verarbeitet der Server Ihre IP-Adresse und die Anfrage Ihres Browsers. Ohne diese Daten kann er die Seite nicht ausliefern.",
+                    "Serverprotokolle können außerdem Zeitpunkt, aufgerufene Datei, Statuscode, Browser und verweisende Seite enthalten. Grundlage ist das berechtigte Interesse an einem sicheren und zuverlässigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Speicherdauer richtet sich danach, wie lange die Daten zur Fehleranalyse und zur Aufklärung von Sicherheitsvorfällen erforderlich sind.",
                 ],
             ),
             (
-                "Vor dem Livegang zu ergänzen",
+                "Cookies und externe Links",
                 [
-                    "Verantwortlicher im Sinne der DSGVO",
-                    "Hosting und Server-Logfiles",
-                    "Kontaktaufnahme per E-Mail und Telefon",
-                    "Rechtsgrundlagen und Speicherdauer",
-                    "Rechte der betroffenen Personen",
-                    "Beschwerderecht bei der zuständigen Aufsichtsbehörde",
-                    "Stand und Version dieser Erklärung",
+                    "Diese Website setzt keine Cookies und verwendet keine Analyse- oder Marketingdienste. Bilder und Schriftarten werden vom eigenen Webserver geladen.",
+                    "LinkedIn ist über einen einfachen Link erreichbar. Erst wenn Sie den Link öffnen, verbindet sich Ihr Browser mit LinkedIn. Dort gelten die <a href=\"https://www.linkedin.com/legal/privacy-policy\">Datenschutzhinweise von LinkedIn</a>.",
+                ],
+            ),
+            (
+                "Anfragen per E-Mail",
+                [
+                    "Für die Bearbeitung Ihrer Anfrage verarbeitet Dr. Naser Ihre Kontaktdaten, Nachricht und etwaige Anhänge. Wenn Sie selbst Vertragspartei sind oder werden möchten, gilt Art. 6 Abs. 1 lit. b DSGVO. Bei Anfragen für ein Unternehmen oder allgemeinen Fragen ist die Beantwortung geschäftlicher Anfragen das berechtigte Interesse (Art. 6 Abs. 1 lit. f DSGVO).",
+                    "Die Angaben sind freiwillig. Für eine Antwort ist eine Kontaktadresse erforderlich. Bitte senden Sie keine Patientendaten an diese Adresse.",
+                    "Nach Abschluss des Vorgangs werden die Daten gelöscht, sofern sie nicht zur Wahrung von Rechtsansprüchen bis zum Ablauf der Verjährungsfrist oder aufgrund gesetzlicher Aufbewahrungspflichten (Art. 6 Abs. 1 lit. c DSGVO) länger benötigt werden.",
+                ],
+            ),
+            (
+                "Ihre Rechte",
+                [
+                    f"Sie können unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Kontakt: {EMAIL_LINK}.",
+                    "<strong>Widerspruch:</strong> Bei einer Verarbeitung aufgrund berechtigter Interessen können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).",
+                    "Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem gewöhnlichen Aufenthaltsort, Ihrem Arbeitsplatz oder am Ort des mutmaßlichen Verstoßes (Art. 77 DSGVO).",
                 ],
             ),
         ],
@@ -395,74 +384,65 @@ LEGAL = {
     },
     ("en", "impressum"): {
         "path": "en/imprint.html",
-        "eyebrow": "Draft",
+        "eyebrow": "Legal information",
         "heading": "Imprint",
-        "title": "Imprint (Draft) | Dr. Naser Consulting",
-        "notice": "This website is a draft and has not been published yet. The details "
-        "below are placeholders and must be completed and reviewed before go-live.",
+        "title": "Imprint | Dr. Naser Consulting",
+        "notice": "Dr. med. Belal Naser is a self-employed pharmacovigilance consultant working exclusively with businesses. These services do not include patient care.",
         "blocks": [
             (
                 "Information pursuant to § 5 DDG",
                 [
                     "Dr. med. Belal Naser",
-                    "Dr. Naser Consulting",
-                    "Postal code and city: Dortmund",
-                    "Full address (street, number, postal code): <strong>TODO</strong> – to be added before publication.",
-                    f"Email: {C.EMAIL}",
-                    f"Phone: {C.PHONE_DISPLAY} (placeholder)",
-                ],
-            ),
-            (
-                "Professional title and professional regulations",
-                [
-                    "Professional title: Physician (awarded in the Federal Republic of Germany) – to be confirmed",
-                    "Responsible chamber: <strong>TODO</strong>",
-                    "Professional regulations: <strong>TODO</strong> (e.g. professional code of the competent State Medical Association)",
+                    IMPRINT_ADDRESS,
+                    f"Email: {EMAIL_LINK}",
                 ],
             ),
             (
                 "Responsible for content pursuant to § 18 (2) MStV",
-                ["Dr. Belal Naser, Dortmund"],
-            ),
-            (
-                "VAT identification number",
-                ["<strong>TODO</strong> – if applicable"],
-            ),
-            (
-                "Consumer dispute resolution",
-                [
-                    "<strong>TODO</strong> – add a statement on participation in dispute resolution proceedings if applicable."
-                ],
+                ["Dr. med. Belal Naser, address as above"],
             ),
         ],
         "back": "← Back to home",
     },
     ("en", "datenschutz"): {
         "path": "en/privacy.html",
-        "eyebrow": "Draft",
+        "eyebrow": "Legal information",
         "heading": "Privacy Policy",
-        "title": "Privacy Policy (Draft) | Dr. Naser Consulting",
-        "notice": "This page is a draft. The privacy policy is not complete and must be "
-        "prepared and reviewed before go-live.",
+        "title": "Privacy Policy | Dr. Naser Consulting",
+        "notice": "This policy explains how personal data is processed when you visit this website or send an enquiry by email.",
         "blocks": [
             (
-                "Current status of this preview",
+                "Data controller",
+                ["Dr. med. Belal Naser", IMPRINT_ADDRESS, f"Email: {EMAIL_LINK}"],
+            ),
+            (
+                "Hosting and server logs",
                 [
-                    "This preview uses no cookies, no tracking and no analytics tools.",
-                    "It is served from external web hosting. Technically necessary data such as IP addresses is transmitted to the host in the process. The final website is intended to be hosted in the EU.",
-                    "Contact is currently only possible by email; the details you send are used to handle your enquiry.",
+                    f"{HOST} hosts this website and the email account. To deliver a page, the server needs to process your IP address and browser request.",
+                    "Logs may also include the time, requested file, status code, browser and referring page. The legal basis is the legitimate interest in operating a secure, reliable website (Art. 6(1)(f) GDPR). Retention depends on how long the data is needed to diagnose errors and investigate security incidents.",
                 ],
             ),
             (
-                "To be added before go-live",
+                "Cookies and external links",
                 [
-                    "Controller within the meaning of the GDPR",
-                    "Hosting and server log files",
-                    "Contact by email and phone",
-                    "Legal bases and retention periods",
-                    "Rights of data subjects",
-                    "Right to lodge a complaint with the supervisory authority",
-                    "Status and version of this policy",
+                    "This website uses no cookies, analytics or marketing services. Images and fonts are served locally.",
+                    'LinkedIn is linked directly. Your browser connects to LinkedIn only when you follow the link. <a href="https://www.linkedin.com/legal/privacy-policy">LinkedIn’s privacy policy</a> applies there.',
+                ],
+            ),
+            (
+                "Email enquiries",
+                [
+                    "Dr. Naser processes your contact details, message and attachments to handle your enquiry. Art. 6(1)(b) GDPR applies if you are or intend to become a contracting party yourself. For general enquiries and those on behalf of a company, the legitimate interest is responding to business correspondence (Art. 6(1)(f) GDPR).",
+                    "Providing details is voluntary. A contact address is needed for a reply. Please do not send patient data to this address.",
+                    "Data is deleted once the matter is closed, unless needed for legal claims until the limitation period expires or to meet statutory retention obligations (Art. 6(1)(c) GDPR).",
+                ],
+            ),
+            (
+                "Your rights",
+                [
+                    f"Subject to the applicable statutory conditions, you can request access, rectification, erasure, restriction of processing and data portability. Contact: {EMAIL_LINK}.",
+                    "<strong>Right to object:</strong> You may object at any time to processing based on legitimate interests on grounds relating to your particular situation (Art. 21 GDPR).",
+                    "You may lodge a complaint with a data protection supervisory authority, particularly where you usually live, work or believe an infringement occurred (Art. 77 GDPR).",
                 ],
             ),
         ],
@@ -539,7 +519,7 @@ LP_OTHER = {
 
 
 def build_misc() -> None:
-    write("robots.txt", "User-agent: *\nDisallow: /\n")
+    write("robots.txt", "User-agent: *\nAllow: /\n")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
 

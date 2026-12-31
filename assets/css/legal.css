@@ -1,4 +1,4 @@
-/* Legal placeholder pages. Loaded after base.css + v2.css, so the header,
+/* Legal pages. Loaded after base.css + v2.css, so the header,
    footer, fonts and colour tokens come from v2.css. */
 
 .legal-main {
@@ -8,6 +8,8 @@
   max-width: 760px;
 }
 .legal-main h1 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   margin-top: 0.2rem;
   color: var(--ink);
   font-size: clamp(2.2rem, 5vw, 3.2rem);
