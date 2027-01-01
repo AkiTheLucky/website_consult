@@ -96,12 +96,8 @@ DE = {
         ("StB", "Stufenplanbeauftragter"),
         ("B2B", "Für Pharmaunternehmen"),
     ],
-    "services_eyebrow": "Leistungen",
-    "services_h": "Was ich übernehme",
-    "services_intro": (
-        "Pharmakovigilanz nach GVP – von der Systemverantwortung bis zum "
-        "laufenden Betrieb."
-    ),
+    "services_h": "Leistungen",
+    "services_intro": "Pharmakovigilanz nach GVP.",
     "services": [
         ("PV-System & PSMF",
          "Aufbau, Betrieb und Pflege – inkl. PSMF, XEVMPD und SDEAs."),
@@ -194,12 +190,8 @@ EN = {
         ("StB", "German Drug Safety Officer"),
         ("B2B", "For pharmaceutical companies"),
     ],
-    "services_eyebrow": "Services",
-    "services_h": "What I take on",
-    "services_intro": (
-        "Pharmacovigilance under GVP – from system ownership to day-to-day "
-        "operations."
-    ),
+    "services_h": "Services",
+    "services_intro": "Pharmacovigilance under GVP.",
     "services": [
         ("PV system & PSMF",
          "Set-up, operation and maintenance – incl. PSMF, XEVMPD and SDEAs."),

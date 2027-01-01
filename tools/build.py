@@ -215,7 +215,6 @@ def body(c: dict, path: str) -> str:
 
   <section class="section" id="{ids["services"]}" aria-labelledby="{ids["services"]}-h">
     <div class="wrap">
-      <p class="eyebrow">{esc(c["services_eyebrow"])}</p>
       <h2 id="{ids["services"]}-h">{esc(c["services_h"])}</h2>
       <p class="section-intro">{esc(c["services_intro"])}</p>
       <div class="svc-grid">{svc}</div>
