@@ -19,8 +19,8 @@ IMPRINT_ADDRESS = (
     "Am Hauptbahnhof 12",
     "60329 Frankfurt am Main",
 )
-LINKEDIN_URL = "https://www.linkedin.com/in/belal-naser-80b3916b"
-LINKEDIN_DISPLAY = "linkedin.com/in/belal-naser"
+LINKEDIN_URL = "https://www.linkedin.com/in/dr-belal-naser-80b3916b/"
+LINKEDIN_DISPLAY = "linkedin.com/in/dr-belal-naser"
 
 # --- selected publications (from the CV, newest first) -----------------------
 # Used by the V2 (Modern-minimal) variant. Citations stay in their original
