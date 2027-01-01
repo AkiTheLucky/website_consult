@@ -17,15 +17,6 @@
   letter-spacing: -0.032em;
   line-height: 1.08;
 }
-.legal-notice {
-  margin-top: 1.4rem;
-  padding: 1rem 1.2rem;
-  background: var(--tint);
-  border-left: 3px solid var(--teal);
-  color: var(--ink);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
 .legal-main section {
   margin-top: 2.4rem;
 }

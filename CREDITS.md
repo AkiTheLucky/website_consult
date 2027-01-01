@@ -14,17 +14,19 @@ the favicons were generated from it.
 
 ## Photos
 
-Both photos are royalty-free stock images, downloaded and converted to WebP
-(3:2 crop, quality 72, widths 800 / 1200 / 1600 px) so the site has no
-hot-linking and no third-party requests at runtime.
+The stock photos are royalty-free images from Pexels, downloaded and converted
+to WebP so the site has no hot-linking and no third-party requests at runtime.
 
 | File | Subject | Source | Photographer | Licence |
 | --- | --- | --- | --- | --- |
 | `assets/img/photos/lab-*.webp` | Laboratory glassware on a white workbench | Pexels, photo [8471963](https://www.pexels.com/photo/8471963/) | MART PRODUCTION | [Pexels License](https://www.pexels.com/license/) — free to use, no attribution required |
-| `assets/img/photos/handshake-*.webp` | Handshake in a modern office | Burst (Shopify), [Handshake In Modern Office](https://burst.shopify.com/photos/handshake-in-modern-office) | Sarah Pflug | [Burst free licence](https://burst.shopify.com/licences) — free to use, attribution appreciated |
+| `assets/img/photos/desk-*.webp` | Modern office desk with documents and monitors, no people | Pexels, photo [8353764](https://www.pexels.com/photo/8353764/) | Kampus Production | [Pexels License](https://www.pexels.com/license/) — free to use, no attribution required |
 
-Neither photo shows Dr. Naser or any real client; they are stock imagery for
-the draft and can be replaced with real photos later.
+The Heidelberg photo (`heidelberg.jpeg` → `assets/img/photos/heidelberg-*.webp`)
+was supplied by the client and shows the Old Bridge, castle and Neckar river.
+
+None of the photos show Dr. Naser or any real client; the stock imagery can be
+replaced with real photos later.
 
 ## Typefaces
 

@@ -63,7 +63,15 @@ def write(path: str, text: str) -> None:
 # --------------------------------------------------------------------------- #
 
 
-def photo(r: str, name: str, sizes: str, alt: str, eager: bool = False) -> str:
+def photo(
+    r: str,
+    name: str,
+    sizes: str,
+    alt: str,
+    eager: bool = False,
+    width: int = 1600,
+    height: int = 1067,
+) -> str:
     src = f"{r}assets/img/photos/{name}-1200.webp"
     srcset = ", ".join(
         f"{r}assets/img/photos/{name}-{w}.webp {w}w" for w in (800, 1200, 1600)
@@ -71,7 +79,7 @@ def photo(r: str, name: str, sizes: str, alt: str, eager: bool = False) -> str:
     loading = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (
         f'<img src="{src}" srcset="{srcset}" sizes="{sizes}" '
-        f'width="1600" height="1067" alt="{esc(alt)}" {loading}>'
+        f'width="{width}" height="{height}" alt="{esc(alt)}" {loading}>'
     )
 
 
@@ -193,9 +201,7 @@ def body(c: dict, path: str) -> str:
       {photo(r, "lab", "100vw", c["img_alt_lab"], eager=True)}
     </div>
     <div class="wrap hero-inner">
-      <p class="eyebrow">{esc(c["eyebrow"])}</p>
-      <h1>{esc(c["h1"])}</h1>
-      <p class="lead">{esc(c["lead"])}</p>
+      <h1>{esc(c["h1"]).replace(chr(10), "<br>")}</h1>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:{C.EMAIL}">{esc(c["cta_primary"])}</a>
         <a class="link-arrow" href="#{ids["services"]}">{esc(c["cta_secondary"])}</a>
@@ -224,7 +230,7 @@ def body(c: dict, path: str) -> str:
         <ol class="steps">{steps}</ol>
       </div>
       <figure class="approach-figure">
-        {photo(r, "handshake", "(min-width: 880px) 42vw, 92vw", c["img_alt_handshake"])}
+        {photo(r, "desk", "(min-width: 880px) 42vw, 92vw", c["img_alt_desk"])}
       </figure>
     </div>
   </section>
@@ -232,8 +238,10 @@ def body(c: dict, path: str) -> str:
   <section class="section" id="{ids["about"]}" aria-labelledby="{ids["about"]}-h">
     <div class="wrap about-grid">
       <div class="about-head">
-        <p class="eyebrow">{esc(c["about_eyebrow"])}</p>
         <h2 id="{ids["about"]}-h">{esc(c["about_h"])}</h2>
+        <figure class="about-figure">
+          {photo(r, "heidelberg", "(min-width: 880px) 34vw, 92vw", c["img_alt_heidelberg"], width=1600, height=1200)}
+        </figure>
       </div>
       <div class="about-body">
         <p>{esc(c["about_p1"])}</p>
@@ -310,7 +318,7 @@ LEGAL = {
         "eyebrow": "Rechtliches",
         "heading": "Impressum",
         "title": "Impressum | Dr. Naser Consulting",
-        "notice": "Dr. med. Belal Naser berät als selbstständiger Freiberufler ausschließlich Unternehmen zu Fragen der Pharmakovigilanz. Das Angebot umfasst keine Patientenbehandlung.",
+        "desc": "Impressum und Anbieterkennzeichnung von Dr. Naser Consulting.",
         "blocks": [
             (
                 "Angaben gemäß § 5 DDG",
@@ -332,7 +340,7 @@ LEGAL = {
         "eyebrow": "Rechtliches",
         "heading": "Datenschutzerklärung",
         "title": "Datenschutzerklärung | Dr. Naser Consulting",
-        "notice": "Hier erfahren Sie, welche personenbezogenen Daten beim Besuch dieser Website und bei einer Anfrage per E-Mail verarbeitet werden.",
+        "desc": "Datenschutzerklärung der Website von Dr. Naser Consulting.",
         "blocks": [
             (
                 "Verantwortlicher",
@@ -341,31 +349,30 @@ LEGAL = {
             (
                 "Hosting und Serverprotokolle",
                 [
-                    f"{HOST} stellt diese Website und das E-Mail-Postfach bereit. Beim Seitenaufruf verarbeitet der Server Ihre IP-Adresse und die Anfrage Ihres Browsers. Ohne diese Daten kann er die Seite nicht ausliefern.",
-                    "Serverprotokolle können außerdem Zeitpunkt, aufgerufene Datei, Statuscode, Browser und verweisende Seite enthalten. Grundlage ist das berechtigte Interesse an einem sicheren und zuverlässigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Speicherdauer richtet sich danach, wie lange die Daten zur Fehleranalyse und zur Aufklärung von Sicherheitsvorfällen erforderlich sind.",
+                    f"{HOST} stellt diese Website und das E-Mail-Postfach bereit.",
+                    "Serverprotokolle enthalten IP-Adresse, Zeitpunkt, aufgerufene Datei, Statuscode, Browser und verweisende Seite. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden gelöscht, sobald sie für den sicheren Betrieb und die Fehleranalyse nicht mehr benötigt werden.",
                 ],
             ),
             (
                 "Cookies und externe Links",
                 [
-                    "Diese Website setzt keine Cookies und verwendet keine Analyse- oder Marketingdienste. Bilder und Schriftarten werden vom eigenen Webserver geladen.",
-                    "LinkedIn ist über einen einfachen Link erreichbar. Erst wenn Sie den Link öffnen, verbindet sich Ihr Browser mit LinkedIn. Dort gelten die <a href=\"https://www.linkedin.com/legal/privacy-policy\">Datenschutzhinweise von LinkedIn</a>.",
+                    "Keine Cookies, kein Tracking. Bilder und Schriftarten werden lokal geladen.",
+                    "LinkedIn ist nur verlinkt. Beim Öffnen gelten die <a href=\"https://www.linkedin.com/legal/privacy-policy\">Datenschutzhinweise von LinkedIn</a>.",
                 ],
             ),
             (
                 "Anfragen per E-Mail",
                 [
-                    "Für die Bearbeitung Ihrer Anfrage verarbeitet Dr. Naser Ihre Kontaktdaten, Nachricht und etwaige Anhänge. Wenn Sie selbst Vertragspartei sind oder werden möchten, gilt Art. 6 Abs. 1 lit. b DSGVO. Bei Anfragen für ein Unternehmen oder allgemeinen Fragen ist die Beantwortung geschäftlicher Anfragen das berechtigte Interesse (Art. 6 Abs. 1 lit. f DSGVO).",
-                    "Die Angaben sind freiwillig. Für eine Antwort ist eine Kontaktadresse erforderlich. Bitte senden Sie keine Patientendaten an diese Adresse.",
-                    "Nach Abschluss des Vorgangs werden die Daten gelöscht, sofern sie nicht zur Wahrung von Rechtsansprüchen bis zum Ablauf der Verjährungsfrist oder aufgrund gesetzlicher Aufbewahrungspflichten (Art. 6 Abs. 1 lit. c DSGVO) länger benötigt werden.",
+                    "Verarbeitet werden Kontaktdaten, Nachricht und Anhänge. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.",
+                    "Angaben sind freiwillig; für eine Antwort ist eine Kontaktadresse erforderlich. Bitte keine Patientendaten senden.",
+                    "Löschung nach Abschluss, soweit keine gesetzlichen Aufbewahrungspflichten oder Rechtsansprüche entgegenstehen (Art. 6 Abs. 1 lit. c DSGVO).",
                 ],
             ),
             (
                 "Ihre Rechte",
                 [
-                    f"Sie können unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Kontakt: {EMAIL_LINK}.",
-                    "<strong>Widerspruch:</strong> Bei einer Verarbeitung aufgrund berechtigter Interessen können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).",
-                    "Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem gewöhnlichen Aufenthaltsort, Ihrem Arbeitsplatz oder am Ort des mutmaßlichen Verstoßes (Art. 77 DSGVO).",
+                    f"Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 21 DSGVO). Kontakt: {EMAIL_LINK}.",
+                    "Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO).",
                 ],
             ),
         ],
@@ -376,7 +383,7 @@ LEGAL = {
         "eyebrow": "Legal information",
         "heading": "Imprint",
         "title": "Imprint | Dr. Naser Consulting",
-        "notice": "Dr. med. Belal Naser is a self-employed pharmacovigilance consultant working exclusively with businesses. These services do not include patient care.",
+        "desc": "Imprint and provider information for Dr. Naser Consulting.",
         "blocks": [
             (
                 "Information pursuant to § 5 DDG",
@@ -398,7 +405,7 @@ LEGAL = {
         "eyebrow": "Legal information",
         "heading": "Privacy Policy",
         "title": "Privacy Policy | Dr. Naser Consulting",
-        "notice": "This policy explains how personal data is processed when you visit this website or send an enquiry by email.",
+        "desc": "Privacy policy for the Dr. Naser Consulting website.",
         "blocks": [
             (
                 "Data controller",
@@ -407,31 +414,30 @@ LEGAL = {
             (
                 "Hosting and server logs",
                 [
-                    f"{HOST} hosts this website and the email account. To deliver a page, the server needs to process your IP address and browser request.",
-                    "Logs may also include the time, requested file, status code, browser and referring page. The legal basis is the legitimate interest in operating a secure, reliable website (Art. 6(1)(f) GDPR). Retention depends on how long the data is needed to diagnose errors and investigate security incidents.",
+                    f"{HOST} provides this website and the email account.",
+                    "Server logs contain IP address, time, requested file, status code, browser and referring page. Legal basis: Art. 6(1)(f) GDPR. Data is deleted once no longer needed for secure operation and error analysis.",
                 ],
             ),
             (
                 "Cookies and external links",
                 [
-                    "This website uses no cookies, analytics or marketing services. Images and fonts are served locally.",
-                    'LinkedIn is linked directly. Your browser connects to LinkedIn only when you follow the link. <a href="https://www.linkedin.com/legal/privacy-policy">LinkedIn’s privacy policy</a> applies there.',
+                    "No cookies, no tracking. Images and fonts are loaded locally.",
+                    'LinkedIn is linked only. When you open it, <a href="https://www.linkedin.com/legal/privacy-policy">LinkedIn’s privacy policy</a> applies.',
                 ],
             ),
             (
                 "Email enquiries",
                 [
-                    "Dr. Naser processes your contact details, message and attachments to handle your enquiry. Art. 6(1)(b) GDPR applies if you are or intend to become a contracting party yourself. For general enquiries and those on behalf of a company, the legitimate interest is responding to business correspondence (Art. 6(1)(f) GDPR).",
-                    "Providing details is voluntary. A contact address is needed for a reply. Please do not send patient data to this address.",
-                    "Data is deleted once the matter is closed, unless needed for legal claims until the limitation period expires or to meet statutory retention obligations (Art. 6(1)(c) GDPR).",
+                    "Contact details, message and attachments are processed. Legal basis: Art. 6(1)(b) or (f) GDPR.",
+                    "Providing details is voluntary; a contact address is needed for a reply. Please do not send patient data.",
+                    "Data is deleted after completion unless statutory retention obligations or legal claims apply (Art. 6(1)(c) GDPR).",
                 ],
             ),
             (
                 "Your rights",
                 [
-                    f"Subject to the applicable statutory conditions, you can request access, rectification, erasure, restriction of processing and data portability. Contact: {EMAIL_LINK}.",
-                    "<strong>Right to object:</strong> You may object at any time to processing based on legitimate interests on grounds relating to your particular situation (Art. 21 GDPR).",
-                    "You may lodge a complaint with a data protection supervisory authority, particularly where you usually live, work or believe an infringement occurred (Art. 77 GDPR).",
+                    f"Access, rectification, erasure, restriction, data portability and objection (Art. 21 GDPR). Contact: {EMAIL_LINK}.",
+                    "Complaints may be lodged with a data protection supervisory authority (Art. 77 GDPR).",
                 ],
             ),
         ],
@@ -475,7 +481,6 @@ def build_legal_pages() -> None:
   <div class="wrap legal-wrap">
     <p class="eyebrow">{esc(data["eyebrow"])}</p>
     <h1>{esc(data["heading"])}</h1>
-    <p class="legal-notice">{esc(data["notice"])}</p>
 {blocks}
     <p class="legal-back"><a href="{href(path, home_path(lang))}">{esc(data["back"])}</a></p>
   </div>
@@ -488,7 +493,7 @@ def build_legal_pages() -> None:
             path,
             ["base.css", "v2.css", "legal.css"],
             data["title"],
-            data["notice"],
+            data["desc"],
             alt,
             body,
         )

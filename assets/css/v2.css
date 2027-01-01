@@ -143,20 +143,12 @@ body {
   color: #5fd0c5;
 }
 .hero h1 {
-  max-width: 16ch;
+  max-width: 28ch;
   color: #fff;
-  font-size: clamp(2.5rem, 6.2vw, 4.6rem);
+  font-size: clamp(2rem, 7vw, 4.6rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.02;
-  text-wrap: balance;
-}
-.lead {
-  max-width: 52ch;
-  margin-top: 1.5rem;
-  color: #b7c0c9;
-  font-size: clamp(1.04rem, 1.5vw, 1.22rem);
-  line-height: 1.55;
 }
 .actions {
   display: flex;
@@ -380,6 +372,16 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(2rem, 6vw, 6rem);
+}
+.about-figure {
+  margin-top: 2rem;
+}
+.about-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  filter: saturate(0.85);
 }
 .about-body p {
   color: #1b222b;

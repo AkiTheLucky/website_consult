@@ -74,106 +74,89 @@ DE = {
     "nav": [
         ("services", "Leistungen"),
         ("approach", "Vorgehen"),
-        ("about", "Über"),
+        ("about", "Profil"),
         ("contact", "Kontakt"),
     ],
     "ids": {
         "services": "leistungen",
         "approach": "vorgehen",
-        "about": "ueber",
+        "about": "profil",
         "publications": "publikationen",
         "contact": "kontakt",
     },
     "lang_label": "EN",
     "lang_aria": "Zur englischen Version wechseln",
-    "eyebrow": "Pharmakovigilanz & Drug Safety",
-    "h1": "Pharmakovigilanz mit über 25 Jahren Erfahrung.",
-    "lead": (
-        "Dr. Belal Naser unterstützt Pharmaunternehmen beim Aufbau, Betrieb und "
-        "der Weiterentwicklung ihres Pharmakovigilanz-Systems – als QPPV und "
-        "Stufenplanbeauftragter, unabhängig und praxisnah."
-    ),
-    "cta_primary": "Kontakt aufnehmen",
-    "cta_secondary": "Leistungen ansehen",
+    "h1": "Pharmakovigilanz\nüber 25 Jahren Erfahrung.",
+    "cta_primary": "Kontakt",
+    "cta_secondary": "Leistungen",
     "creds_aria": "Auf einen Blick",
     "creds": [
-        ("25+", "Jahre Erfahrung in der Pharmakovigilanz"),
+        ("25+", "Jahre Pharmakovigilanz-Erfahrung"),
         ("QPPV", "Qualified Person for Pharmacovigilance"),
         ("StB", "Stufenplanbeauftragter"),
-        ("B2B", "Beratung für Pharmaunternehmen"),
+        ("B2B", "Für Pharmaunternehmen"),
     ],
     "services_eyebrow": "Leistungen",
-    "services_h": "Was ich für Sie übernehme",
+    "services_h": "Was ich übernehme",
     "services_intro": (
-        "Von der Übernahme verantwortlicher Funktionen bis zum laufenden "
-        "Betrieb – das Leistungsspektrum orientiert sich an den Aufgaben der "
-        "Pharmakovigilanz nach GVP."
+        "Pharmakovigilanz nach GVP – von der Systemverantwortung bis zum "
+        "laufenden Betrieb."
     ),
     "services": [
         ("PV-System & PSMF",
-         "Aufbau, Betrieb und Aktualisierung Ihres Pharmakovigilanz-Systems – inklusive PSMF, XEVMPD-Datenpflege und Safety Data Exchange Agreements (SDEA) mit Partnern."),
+         "Aufbau, Betrieb und Pflege – inkl. PSMF, XEVMPD und SDEAs."),
         ("QPPV & Stufenplanbeauftragter",
-         "Übernahme der verantwortlichen Funktion – als EU-QPPV, Stufenplanbeauftragter oder in der Stellvertretung, inklusive 24/7-Erreichbarkeit und Behördenkontakt."),
+         "Verantwortung oder Stellvertretung – inkl. 24/7-Erreichbarkeit und Behördenkontakt."),
         ("Einzelfallerfassung, Signalmanagement & ICSR",
-         "Erfassung, medizinische Bewertung und termingerechte Meldung von Verdachtsfällen – einschließlich Literaturrecherche und Signalmanagement (z. B. EVDAS)."),
+         "Erfassung, Bewertung, Meldung – inkl. Literaturrecherche und Signalmanagement."),
         ("PSURs & aggregierte Berichte",
-         "Erstellung und Einreichung periodischer Sicherheitsberichte und aggregierter Analysen – inklusive Addendum to Clinical Overview."),
+         "Erstellung, Einreichung und Addendum to Clinical Overview."),
         ("Risikomanagementpläne",
-         "Entwicklung, Pflege und Überwachung von RMPs einschließlich risikominimierender Maßnahmen."),
+         "Entwicklung, Pflege und Überwachung inkl. risikominimierender Maßnahmen."),
         ("PASS & nicht-interventionelle Studien",
-         "Prüfung und Freigabe von Protokollen sowie Begleitung von Post-Authorisation-Safety-Studies."),
+         "Protokollprüfung, Freigabe und Begleitung."),
         ("Audits & Inspektionsbereitschaft",
-         "Vorbereitung auf Behördeninspektionen, interne Audits und Begleitung von Partnern – inklusive CAPA-Management."),
+         "Vorbereitung, interne Audits, Partnerbegleitung und CAPA-Management."),
         ("Trainings & SOPs",
-         "Praxisnahe Pharmakovigilanz-Schulungen für Mitarbeitende und Partner, SOPs und Arbeitsanweisungen für alle Schnittstellen."),
+         "Praxisnahe Schulungen, SOPs und Arbeitsanweisungen."),
     ],
     "approach_eyebrow": "Vorgehen",
-    "approach_h": "So arbeiten wir zusammen",
+    "approach_h": "Partnerschaft. Analyse. Erfolg.",
     "steps": [
-        ("Erstgespräch", "Wir klären Ihren Bedarf, Ihre regulatorischen Pflichten und den zeitlichen Rahmen."),
-        ("Analyse & Konzept", "Wir prüfen Ihr PV-System, identifizieren Lücken und entwerfen ein passendes Vorgehen."),
-        ("Umsetzung & Betrieb", "Wir setzen um, betreiben mit und halten Ihr System prüfsicher."),
+        ("Kontakt", "Bedarf und Ziele abstimmen."),
+        ("Analyse & Konzept", "System prüfen. Fahrplan entwickeln."),
+        ("Umsetzung", "Maßnahmen realisieren. Gemeinsam zum Erfolg."),
     ],
-    "statement": "Sicherheit entsteht nicht durch Dokumente allein, sondern durch Prozesse, die im Alltag tragen.",
-    "about_eyebrow": "Profil",
-    "about_h": "Über Dr. Belal Naser",
+    "about_h": "Profil",
     "about_p1": (
-        "Dr. Belal Naser ist Arzt und seit über 25 Jahren in der Pharmakovigilanz "
-        "tätig. Als QPPV und Stufenplanbeauftragter verantwortete er den Aufbau und "
-        "den Betrieb eines vollständigen Pharmakovigilanz-Systems – von der "
-        "Einzelfallerfassung über Risikomanagementpläne bis zu periodischen "
-        "Sicherheitsberichten und der Kommunikation mit den Behörden."
+        "Arzt, seit über 25 Jahren in der Pharmakovigilanz. Als QPPV und "
+        "Stufenplanbeauftragter verantwortete er Aufbau und Betrieb kompletter "
+        "PV-Systeme – von der Einzelfallerfassung bis zur Behördenkommunikation."
     ),
-    "about_p2": (
-        "Heute bringt er diese Erfahrung unabhängig in Beratungsprojekte für "
-        "Pharmaunternehmen ein."
-    ),
+    "about_p2": "Heute berät er Pharmaunternehmen unabhängig und praxisnah.",
     "about_facts": [
         "Studium der Humanmedizin, Universität Heidelberg",
-        "Dissertation am Deutschen Krebsforschungszentrum (DKFZ), Heidelberg: „Chemotherapie“",
-        "Über 25 Jahre Erfahrung in der Pharmakovigilanz",
-        "QPPV und Stufenplanbeauftragter",
-        "Informationsbeauftragter",
-        "Zahlreiche Publikationen in Fachzeitschriften und Gutachtertätigkeit für internationale Journale",
-        "Klinische Studien – von der Prüfplanerstellung bis zur Publikation der Ergebnisse",
-        "Referent auf nationalen und internationalen Fachkonferenzen",
-        "Mitglied im Wiesbadener Arbeitskreis Pharmakovigilanz (seit 2014)",
-        "Langjährige Mitgliedschaft im BAH-Beirat Pharmakovigilanz und im BAH-Ausschuss für Arzneimittelsicherheit (bis 2022)",
+        "Dissertation am DKFZ Heidelberg",
+        "Über 25 Jahre Pharmakovigilanz-Erfahrung",
+        "QPPV, Stufenplanbeauftragter, Informationsbeauftragter",
+        "Publikationen, Gutachten, klinische Studien, Fachvorträge",
+        "Wiesbadener Arbeitskreis Pharmakovigilanz (seit 2014)",
+        "BAH-Beirat Pharmakovigilanz und BAH-Ausschuss Arzneimittelsicherheit (bis 2022)",
     ],
     "publications_eyebrow": "Publikationen",
     "publications_h": "Ausgewählte Publikationen",
     "publications_intro": (
-        "Ein Auszug aus seinen Fachbeiträgen zu Pharmakovigilanz, "
-        "Arzneimittelsicherheit und klinischer Forschung."
+        "Fachbeiträge zu Pharmakovigilanz, Arzneimittelsicherheit und klinischer Forschung."
     ),
     "publications": PUBLICATIONS,
     "contact_eyebrow": "Kontakt",
     "contact_h": "Sprechen wir über Ihr Vorhaben.",
-    "contact_text": "In einem vertraulichen, unverbindlichen Erstgespräch klären wir, wie ich Sie in der Pharmakovigilanz unterstützen kann.",
+    "contact_text": "Vertraulich und unverbindlich.",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
     "img_alt_lab": "Labor mit Glaskolben und Messkolben auf einer weißen Arbeitsfläche",
-    "img_alt_handshake": "Zwei Personen geben sich im Büro die Hand",
+    "img_alt_desk": "Moderner Büroarbeitsplatz mit Dokumenten und Monitoren",
+    "img_alt_heidelberg": "Heidelberger Alte Brücke mit Schloss und Neckar",
     "more_services_aria": "Leistungen im Detail",
 }
 
@@ -192,105 +175,89 @@ EN = {
     "nav": [
         ("services", "Services"),
         ("approach", "Approach"),
-        ("about", "About"),
+        ("about", "Profile"),
         ("contact", "Contact"),
     ],
     "ids": {
         "services": "services",
         "approach": "approach",
-        "about": "about",
+        "about": "profile",
         "publications": "publications",
         "contact": "contact",
     },
     "lang_label": "DE",
     "lang_aria": "Switch to the German version",
-    "eyebrow": "Pharmacovigilance & Drug Safety",
-    "h1": "Pharmacovigilance with over 25 years of experience.",
-    "lead": (
-        "Dr. Belal Naser supports pharmaceutical companies in building, running "
-        "and developing their pharmacovigilance system – as QPPV and "
-        "Stufenplanbeauftragter, independent and hands-on."
-    ),
-    "cta_primary": "Get in touch",
-    "cta_secondary": "View services",
+    "h1": "Pharmacovigilance\nover 25 years of experience.",
+    "cta_primary": "Contact",
+    "cta_secondary": "Services",
     "creds_aria": "At a glance",
     "creds": [
-        ("25+", "years of experience in pharmacovigilance"),
+        ("25+", "years in pharmacovigilance"),
         ("QPPV", "Qualified Person for Pharmacovigilance"),
-        ("StB", "Stufenplanbeauftragter (German Drug Safety Officer)"),
-        ("B2B", "Consulting for pharmaceutical companies"),
+        ("StB", "German Drug Safety Officer"),
+        ("B2B", "For pharmaceutical companies"),
     ],
     "services_eyebrow": "Services",
-    "services_h": "What I take on for you",
+    "services_h": "What I take on",
     "services_intro": (
-        "From taking on responsible functions to day-to-day operation – the "
-        "range of services follows the tasks of pharmacovigilance under GVP."
+        "Pharmacovigilance under GVP – from system ownership to day-to-day "
+        "operations."
     ),
     "services": [
         ("PV system & PSMF",
-         "Setting up, running and maintaining your pharmacovigilance system – including the PSMF, XEVMPD data maintenance and Safety Data Exchange Agreements (SDEAs) with partners."),
+         "Set-up, operation and maintenance – incl. PSMF, XEVMPD and SDEAs."),
         ("QPPV & Stufenplanbeauftragter",
-         "Taking on the responsible role – as EU QPPV, Stufenplanbeauftragter or deputy, including 24/7 availability and acting as contact for the authorities."),
+         "Responsible role or deputy – incl. 24/7 availability and authority contact."),
         ("Case processing, signal management & ICSR",
-         "Capturing, medically assessing and reporting suspected cases on time – including literature screening and signal management (e.g. EVDAS)."),
+         "Capture, assessment, reporting – incl. literature screening and signal management."),
         ("PSURs & aggregate reports",
-         "Preparing and submitting periodic safety reports and aggregate analyses – including Addendum to Clinical Overview."),
+         "Preparation, submission and Addendum to Clinical Overview."),
         ("Risk management plans",
-         "Developing, maintaining and monitoring RMPs, including risk minimisation measures."),
+         "Development, maintenance and monitoring incl. risk minimisation measures."),
         ("PASS & non-interventional studies",
-         "Reviewing and signing off protocols and supporting post-authorisation safety studies."),
+         "Protocol review, sign-off and support."),
         ("Audits & inspection readiness",
-         "Preparing for authority inspections, conducting internal audits and supporting partners – including CAPA management."),
+         "Preparation, internal audits, partner support and CAPA management."),
         ("Training & SOPs",
-         "Hands-on pharmacovigilance training for staff and partners, SOPs and work instructions for every interface."),
+         "Hands-on training, SOPs and work instructions."),
     ],
     "approach_eyebrow": "Approach",
-    "approach_h": "How we work together",
+    "approach_h": "Partnership. Analysis. Success.",
     "steps": [
-        ("Initial conversation", "We clarify your needs, your regulatory obligations and the timeframe."),
-        ("Analysis & concept", "We review your PV system, identify gaps and design a suitable approach."),
-        ("Implementation & operation", "We implement, support and keep your system inspection-ready."),
+        ("Contact", "Align needs and goals."),
+        ("Analysis & concept", "Review the system. Develop a roadmap."),
+        ("Implementation", "Implement measures. Succeed together."),
     ],
-    "statement": "Safety does not come from documents alone, but from processes that hold up in everyday work.",
-    "about_eyebrow": "Profile",
-    "about_h": "About Dr. Belal Naser",
+    "about_h": "Profile",
     "about_p1": (
-        "Dr. Belal Naser is a physician and has worked in pharmacovigilance for "
-        "over 25 years. As QPPV and Stufenplanbeauftragter he was responsible for "
-        "building and running a complete pharmacovigilance system – from individual "
-        "case handling and risk management plans to periodic safety reports and "
-        "communication with the authorities."
+        "Physician with over 25 years in pharmacovigilance. As QPPV and "
+        "Stufenplanbeauftragter, he built and ran complete PV systems – from "
+        "case processing to authority communication."
     ),
-    "about_p2": (
-        "Today he brings this experience independently to consulting projects for "
-        "pharmaceutical companies."
-    ),
+    "about_p2": "Today he advises pharmaceutical companies independently and hands-on.",
     "about_facts": [
         "Medical degree, University of Heidelberg",
-        "Doctoral thesis at the German Cancer Research Center (DKFZ), Heidelberg: “Chemotherapy”",
-        "Over 25 years of experience in pharmacovigilance",
-        "QPPV and Stufenplanbeauftragter",
-        "Informationsbeauftragter (information officer)",
-        "Numerous publications in peer-reviewed journals and reviewer for international journals",
-        "Clinical studies – from protocol design to publication of results",
-        "Speaker at national and international pharmacovigilance conferences",
-        "Member of the Wiesbaden Working Group on Pharmacovigilance (since 2014)",
-        "Long-standing member of the BAH Pharmacovigilance Advisory Board and the BAH Committee for Drug Safety (until 2022)",
+        "Doctoral thesis at DKFZ Heidelberg",
+        "Over 25 years in pharmacovigilance",
+        "QPPV, Stufenplanbeauftragter, Informationsbeauftragter",
+        "Publications, peer review, clinical studies, conference talks",
+        "Wiesbaden Working Group on Pharmacovigilance (since 2014)",
+        "BAH Pharmacovigilance Advisory Board and BAH Drug Safety Committee (until 2022)",
     ],
     "publications_eyebrow": "Publications",
     "publications_h": "Selected publications",
     "publications_intro": (
-        "A selection from his papers on pharmacovigilance, drug safety "
-        "and clinical research."
+        "Papers on pharmacovigilance, drug safety and clinical research."
     ),
     "publications": PUBLICATIONS,
     "contact_eyebrow": "Contact",
     "contact_h": "Let’s talk about your project.",
-    "contact_text": "In a confidential introductory call, we can discuss the support your pharmacovigilance team needs, with no obligation to proceed.",
+    "contact_text": "Confidential and non-binding.",
     "impressum": "Imprint",
     "datenschutz": "Privacy",
     "img_alt_lab": "Laboratory glassware and volumetric flasks on a white workbench",
-    "img_alt_handshake": "Two people shaking hands in an office",
+    "img_alt_desk": "Modern office desk with documents and monitors",
+    "img_alt_heidelberg": "Heidelberg Old Bridge with the castle and the Neckar river",
     "more_services_aria": "Services in detail",
 }
 
