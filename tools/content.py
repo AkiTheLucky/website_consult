@@ -133,7 +133,6 @@ DE = {
         "Stufenplanbeauftragter verantwortete er Aufbau und Betrieb kompletter "
         "PV-Systeme – von der Einzelfallerfassung bis zur Behördenkommunikation."
     ),
-    "about_p2": "Heute berät er Pharmaunternehmen unabhängig und praxisnah.",
     "about_facts": [
         "Studium der Humanmedizin, Universität Heidelberg",
         "Dissertation am DKFZ Heidelberg",
@@ -149,9 +148,7 @@ DE = {
         "Fachbeiträge zu Pharmakovigilanz, Arzneimittelsicherheit und klinischer Forschung."
     ),
     "publications": PUBLICATIONS,
-    "contact_eyebrow": "Kontakt",
-    "contact_h": "Sprechen wir über Ihr Vorhaben.",
-    "contact_text": "Vertraulich und unverbindlich.",
+    "contact_h": "Kontakt",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
     "img_alt_lab": "Labor mit Glaskolben und Messkolben auf einer weißen Arbeitsfläche",
@@ -234,7 +231,6 @@ EN = {
         "Stufenplanbeauftragter, he built and ran complete PV systems – from "
         "case processing to authority communication."
     ),
-    "about_p2": "Today he advises pharmaceutical companies independently and hands-on.",
     "about_facts": [
         "Medical degree, University of Heidelberg",
         "Doctoral thesis at DKFZ Heidelberg",
@@ -250,9 +246,7 @@ EN = {
         "Papers on pharmacovigilance, drug safety and clinical research."
     ),
     "publications": PUBLICATIONS,
-    "contact_eyebrow": "Contact",
-    "contact_h": "Let’s talk about your project.",
-    "contact_text": "Confidential and non-binding.",
+    "contact_h": "Contact",
     "impressum": "Imprint",
     "datenschutz": "Privacy",
     "img_alt_lab": "Laboratory glassware and volumetric flasks on a white workbench",

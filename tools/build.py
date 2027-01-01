@@ -245,7 +245,6 @@ def body(c: dict, path: str) -> str:
       </div>
       <div class="about-body">
         <p>{esc(c["about_p1"])}</p>
-        <p>{esc(c["about_p2"])}</p>
         <ul class="facts">{facts}</ul>
       </div>
     </div>
@@ -262,9 +261,7 @@ def body(c: dict, path: str) -> str:
 
   <section class="section contact" id="{ids["contact"]}" aria-labelledby="{ids["contact"]}-h">
     <div class="wrap">
-      <p class="eyebrow">{esc(c["contact_eyebrow"])}</p>
       <h2 id="{ids["contact"]}-h">{esc(c["contact_h"])}</h2>
-      <p class="section-intro">{esc(c["contact_text"])}</p>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:{C.EMAIL}">
           <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
