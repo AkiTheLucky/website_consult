@@ -229,7 +229,7 @@ def body(c: dict, path: str) -> str:
         <ol class="steps">{steps}</ol>
       </div>
       <figure class="approach-figure">
-        {photo(r, "desk", "(min-width: 880px) 42vw, 92vw", c["img_alt_desk"])}
+        {photo(r, "laptop", "(min-width: 880px) 42vw, 92vw", c["img_alt_laptop"])}
       </figure>
     </div>
   </section>

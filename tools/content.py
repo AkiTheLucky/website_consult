@@ -149,7 +149,7 @@ DE = {
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
     "img_alt_lab": "Labor mit Glaskolben und Messkolben auf einer weißen Arbeitsfläche",
-    "img_alt_desk": "Moderner Büroarbeitsplatz mit Dokumenten und Monitoren",
+    "img_alt_laptop": "Laptop, Kaffeetasse und Pflanze auf einem Holzschreibtisch",
     "img_alt_heidelberg": "Heidelberger Alte Brücke mit Schloss und Neckar",
     "more_services_aria": "Leistungen im Detail",
 }
@@ -243,7 +243,7 @@ EN = {
     "impressum": "Imprint",
     "datenschutz": "Privacy",
     "img_alt_lab": "Laboratory glassware and volumetric flasks on a white workbench",
-    "img_alt_desk": "Modern office desk with documents and monitors",
+    "img_alt_laptop": "Laptop, coffee cup and plant on a wooden desk",
     "img_alt_heidelberg": "Heidelberg Old Bridge with the castle and the Neckar river",
     "more_services_aria": "Services in detail",
 }

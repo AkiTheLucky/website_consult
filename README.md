@@ -48,7 +48,7 @@ en/imprint.html, en/privacy.html legal pages (EN)
 assets/css/                    base.css + v2.css + legal.css
 assets/fonts/                  self-hosted WOFF2 (Inter, Poppins)
 assets/img/logo/               logo mark / lockup / favicons
-assets/img/photos/             lab + desk + Heidelberg photos (WebP, 3 sizes)
+assets/img/photos/             lab + laptop + Heidelberg photos (WebP, 3 sizes)
 assets/img/og-card.png         social share image (1200×630)
 robots.txt                     crawler rules
 tools/                         generator scripts (not needed at runtime)
@@ -76,6 +76,6 @@ repository root as the document root. Pulling updates is enough; Plesk serves
 
 ## Credits
 
-See [CREDITS.md](CREDITS.md). Stock photos: Pexels (MART PRODUCTION, Kampus
-Production); Heidelberg photo supplied by the client. Fonts: Inter, Poppins
-(both SIL OFL 1.1).
+See [CREDITS.md](CREDITS.md). Stock photo: Pexels (MART PRODUCTION); laptop and
+Heidelberg photos supplied by the client. Fonts: Inter, Poppins (both SIL OFL
+1.1).
