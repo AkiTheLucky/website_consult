@@ -125,9 +125,10 @@ DE = {
     ],
     "about_h": "Profil",
     "about_p1": (
-        "Arzt, seit über 25 Jahren in der Pharmakovigilanz. Als QPPV und "
-        "Stufenplanbeauftragter verantwortete er Aufbau und Betrieb kompletter "
-        "PV-Systeme – von der Einzelfallerfassung bis zur Behördenkommunikation."
+        "Arzt, seit über 25 Jahren in der Pharmakovigilanz. QPPV und "
+        "Stufenplanbeauftragter. Verantwortung für den Aufbau und Betrieb "
+        "kompletter PV-Systeme – von der Einzelfallerfassung bis zur "
+        "Behördenkommunikation."
     ),
     "about_facts": [
         "Studium der Humanmedizin, Universität Heidelberg",
@@ -219,9 +220,9 @@ EN = {
     ],
     "about_h": "Profile",
     "about_p1": (
-        "Physician with over 25 years in pharmacovigilance. As QPPV and "
-        "Stufenplanbeauftragter, he built and ran complete PV systems – from "
-        "case processing to authority communication."
+        "Physician with over 25 years in pharmacovigilance. QPPV and "
+        "Stufenplanbeauftragter. Responsible for building and running complete "
+        "PV systems – from case processing to authority communication."
     ),
     "about_facts": [
         "Medical degree, University of Heidelberg",
