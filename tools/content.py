@@ -86,7 +86,7 @@ DE = {
     },
     "lang_label": "EN",
     "lang_aria": "Zur englischen Version wechseln",
-    "h1": "Pharmakovigilanz\nüber 25 Jahren Erfahrung.",
+    "h1": "Pharmakovigilanz\nüber 25 Jahre Erfahrung.",
     "cta_primary": "Kontakt",
     "cta_secondary": "Leistungen",
     "creds_aria": "Auf einen Blick",
